@@ -1,0 +1,46 @@
+﻿@model CoreApp2_sir.Models.UserModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - CMS2026C</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/CMS2026C.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="container">
+
+
+        <div class="card-header bg-success text-white text-uppercase">
+            <h4>Login</h4>
+        </div>
+        <div class="card-body">
+            <form asp-controller="User" asp-action="Login" method="post">
+                <div class="form-group">
+                    UserEmail : <input type="text" id="UserEmail" asp-for="UserEmail" class="form-control" />
+                    <span asp-validation-for="UserEmail" class="text-danger" />
+                </div>
+                <div class="form-group">
+                    Password : <input type="text" id="Password" asp-for="Password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger" />
+                </div>
+                <br />
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success rounded-0">Submit</button>
+                </div>
+                <div>
+                    <span>@ViewBag.ErrorMessage</span>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</body>
+</html>

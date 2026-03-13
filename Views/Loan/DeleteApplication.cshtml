@@ -1,0 +1,67 @@
+﻿@model CoreApp2_sir.Models.LoanModel
+
+@{
+    ViewData["Title"] = "Delete Application";
+}
+
+<h2>Delete Loan Application</h2>
+
+<form asp-action="GetLoanDetails" method="post">
+
+    <div class="mb-3">
+        <label>Enter Account No</label>
+        <input type="number" name="AccountNo" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Get Loan Details
+    </button>
+
+</form>
+
+@if (Model != null && Model.AccountNo != 0)
+{
+    <hr />
+
+    <h4>Loan Details</h4>
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Loan No</th>
+            <td>@Model.LoanNo</td>
+        </tr>
+
+        <tr>
+            <th>Account No</th>
+            <td>@Model.AccountNo</td>
+        </tr>
+
+        <tr>
+            <th>Loan Category</th>
+            <td>@Model.LoanCategory</td>
+        </tr>
+
+        <tr>
+            <th>Loan Type</th>
+            <td>@Model.LoanType</td>
+        </tr>
+
+        <tr>
+            <th>Amount</th>
+            <td>@Model.Amount</td>
+        </tr>
+
+    </table>
+
+    <form asp-action="DeleteApplication" method="post"
+          onsubmit="return confirm('Are you sure you want to delete this loan?');">
+
+        <input type="hidden" asp-for="LoanNo" />
+
+        <button type="submit" class="btn btn-danger">
+            Delete
+        </button>
+
+    </form>
+}

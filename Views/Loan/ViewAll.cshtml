@@ -1,0 +1,37 @@
+﻿@model List<CoreApp2_sir.Models.LoanModel>
+
+@{
+    ViewData["Title"] = "ViewAll";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>ViewAll</h1>
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Loan No</th>
+            <th>Account No</th>
+            <th>Loan Category</th>
+            <th>Loan Type</th>
+            <th>Issue Date</th>
+            <th>Amount</th>
+            <th>Address</th>
+            <th>Remarks</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.LoanNo</td>
+                <td>@item.AccountNo</td>
+                <td>@item.LoanCategory</td>
+                <td>@item.LoanType</td>
+                <td>@item.IssueDate</td>
+                <td>@item.Amount</td>
+                <td>@item.CurrentAddress</td>
+                <td>@item.LoanRemarks</td>
+            </tr>
+        }
+    </tbody>
+</table>
